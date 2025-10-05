@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slope Calculator</title>
+  <link rel="stylesheet" href="../styles/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Slope Calculator</h1>
+    <nav>
+      <a href="../Index.html">Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Find the Slope Between Two Points</h2>
+    <form id="slopeForm">
+      <label>
+        x₁: <input type="number" id="x1" required>
+      </label>
+      <label>
+        y₁: <input type="number" id="y1" required>
+      </label>
+      <label>
+        x₂: <input type="number" id="x2" required>
+      </label>
+      <label>
+        y₂: <input type="number" id="y2" required>
+      </label>
+      <button type="submit">Calculate Slope</button>
+    </form>
+    <div id="result"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 My Game Hub</p>
+  </footer>
+
+  <script>
+    document.getElementById('slopeForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const x1 = parseFloat(document.getElementById('x1').value);
+      const y1 = parseFloat(document.getElementById('y1').value);
+      const x2 = parseFloat(document.getElementById('x2').value);
+      const y2 = parseFloat(document.getElementById('y2').value);
+
+      if (x2 === x1) {
+        document.getElementById('result').textContent = "Slope is undefined (vertical line).";
+      } else {
+        const slope = (y2 - y1) / (x2 - x1);
+        document.getElementById('result').textContent = "Slope: " + slope;
+      }
+    });
+  </script>
+</body>
+</html>
